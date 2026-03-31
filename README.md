@@ -1,20 +1,20 @@
 <div align="center">
 
-```
+<pre>
 ████████╗ █████╗ ████████╗██╗   ██╗ █████╗
 ╚══██╔══╝██╔══██╗╚══██╔══╝██║   ██║██╔══██╗
    ██║   ███████║   ██║   ██║   ██║███████║
    ██║   ██╔══██║   ██║   ╚██╗ ██╔╝██╔══██║
    ██║   ██║  ██║   ██║    ╚████╔╝ ██║  ██║
    ╚═╝   ╚═╝  ╚═╝   ╚═╝     ╚═══╝  ╚═╝  ╚═╝
-```
+</pre>
 
 ### **तत्त्व** &nbsp;·&nbsp; *Fundamental Reality*
 
 **The language that speaks to humans in English and to machines in thunder.**
 
-[![Status](https://img.shields.io/badge/status-pre--alpha-red?style=flat-square)](https://github.com/yourusername/tatva)
-[![Phase](https://img.shields.io/badge/phase-1%20%E2%80%94%20compiler%20bootstrap-orange?style=flat-square)](https://github.com/yourusername/tatva)
+[![Status](https://img.shields.io/badge/status-pre--alpha-red?style=flat-square)](https://github.com/tanaytr/tatva)
+[![Phase](https://img.shields.io/badge/phase-1%20%E2%80%94%20compiler%20bootstrap-orange?style=flat-square)](https://github.com/tanaytr/tatva)
 [![License](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
 [![Host Language](https://img.shields.io/badge/written%20in-C%2B%2B%20%2B%20LLVM-lightgrey?style=flat-square)](https://llvm.org)
 
@@ -35,9 +35,11 @@ The name comes from Sanskrit: *तत्त्व* (Tatva) means **Fundamental R
 // No semicolons. No braces. No ceremony.
 
 include "physics_engine.h" from C++        // swallow decades of C++ instantly
+include "numpy" from Python                // pull in Python's entire ecosystem
+include "crypto" from Rust                 // take Rust's safety-critical crates
 
-tensor weights at GPU                       // first-class neural memory
-input "Enter a force value" into magnitude  // human-scale I/O
+tensor weights at GPU                      // first-class neural memory
+input "Enter a force value" into magnitude // human-scale I/O
 
 let result = apply_force(weights, magnitude) // calling C++ — zero overhead
 print "Simulation complete. Output:" and result
@@ -92,28 +94,30 @@ No `{}`. No `->`. No `::`. No `$`. Just logic.
 
 ---
 
-### ⚡ C++ on Steroids — The "Ghost" Interop
-The single most important feature Tatva has: **zero-overhead C++ swallowing.**
+### 🌍 Universal Language Swallowing — The Ghost Interop
+The most important feature Tatva has: **zero-overhead swallowing of any language's ecosystem.**
 
-Trillions of lines of C++ exist. You don't have to rewrite them. You don't have to wrap them. You point Tatva at a header file — and they become native Tatva functions, with memory safety audited at **compile time**, not runtime.
+Not just C++. Every language. Decades of Python libraries, Rust crates, JavaScript packages, Java JARs, Go modules, Ruby gems — all become native Tatva functions. You don't wrap them. You don't rewrite them. You point Tatva at them and they disappear into the language as if they were always there.
 
 ```
-include "openssl/ssl.h" from C++
-include "engine/physics.h" from C++
-
-// These are now Tatva functions.
-// No glue code. No wrappers. No overhead.
-let connection = SSL_connect(socket)
+include "openssl/ssl.h" from C++           // systems libraries
+include "numpy" from Python                // scientific computing
+include "tokio" from Rust                  // async runtime
+include "express" from JavaScript          // web framework
+include "com.google.gson" from Java        // JVM ecosystem
+include "net/http" from Go                 // Go standard library
 ```
 
-The compiler performs a **Static Safety Audit** on every swallowed function. Raw pointers become safe linear references. Ambiguous lifecycles are flagged before the code ever runs — with an explanation in English.
+The compiler performs a **Static Safety Audit** on every swallowed symbol regardless of origin. Type systems are reconciled. Memory contracts are enforced. Raw pointers become safe linear references. Ambiguous lifecycles are flagged before the code ever runs — with an English explanation.
 
 ```
 Error at Line 4:
-  apply_force() returns a raw pointer with no declared owner.
-  Tatva needs to know who manages this memory.
-  Fix: add 'owned by Tatva' or 'owned by C++' to the include contract.
+  numpy.array() returns a reference-counted Python object.
+  Tatva needs to know its memory contract.
+  Fix: add 'owned by Tatva' to transfer ownership, or 'borrowed' to keep Python managing it.
 ```
+
+Zero glue code. Zero wrappers. Zero overhead. Every ecosystem, one language.
 
 ---
 
@@ -146,6 +150,7 @@ No `.to(device)`. No `cuda()`. No import chain. The compiler manages VRAM and Sy
 @target(Mobile)   // → Native Android + iOS (no VM)
 @target(Client)   // → WebAssembly (browser-native)
 @target(Core)     // → Kernel / firmware / embedded
+@target(AI)       // → MLIR + Tensor Core binary
 ```
 
 The same validation logic. The same math. The same business rules — running on a server, a phone, and a microcontroller. No rewriting. No "platform-specific" branches.
@@ -210,7 +215,7 @@ Fix: add 'if magnitude is 0' guard before calling apply_force
 ```
 Phase 0 ──── Study          Understand compiler fundamentals. Build a toy language. [ DONE ]
 Phase 1 ──── Bootstrap      C++ compiler. English syntax. Core language works on PC. [ IN PROGRESS ]
-Phase 2 ──── The Bridge     C++ Ghost Interop. libclang. Zero-overhead FFI.         [ PLANNED ]
+Phase 2 ──── The Bridge     Universal Ghost Interop. Any language, zero overhead.    [ PLANNED ]
 Phase 3 ──── Ecosystem      tatva CLI. VS Code extension. LSP. Package system.       [ PLANNED ]
 Phase 4 ──── Neural Native  Tensors, MLIR, auto-diff, GPU mapping.                  [ PLANNED ]
 Phase 5 ──── Ascension      Self-hosting. Tatva compiler written in Tatva.           [ PLANNED ]
@@ -232,6 +237,7 @@ The compiler is being bootstrapped in C++ targeting LLVM. What works today:
 - [ ] Tree-walk interpreter
 - [ ] LLVM codegen for core constructs
 - [ ] Error system (English diagnostics)
+- [ ] Universal language bridge (Python, Rust, JS, Java, Go)
 - [ ] End-to-end: `.tv` → working binary
 
 **This is pre-alpha. Nothing is stable. Everything is intentional.**
@@ -252,7 +258,7 @@ export PATH="$(brew --prefix llvm)/bin:$PATH"
 
 ### Build
 ```bash
-git clone https://github.com/yourusername/tatva
+git clone https://github.com/tanaytr/tatva
 cd tatva
 make
 ```
@@ -278,7 +284,7 @@ tatva/
 │   ├── main.cpp          # CLI driver & pipeline orchestrator
 │   ├── lexer.cpp         # English-lite tokenizer
 │   ├── parser.cpp        # AST construction
-│   ├── bridge.cpp        # C++ header swallower (libclang)
+│   ├── bridge.cpp        # Universal language swallower
 │   └── codegen.cpp       # LLVM IR generator
 ├── include/
 │   ├── lexer.hpp
@@ -300,7 +306,7 @@ tatva/
 
 The software world has spent 70 years building a Tower of Babel — Python for AI, C++ for systems, JavaScript for web, SQL for data, Swift for mobile. Every boundary between these worlds costs engineers weeks of glue code, performance loss, and mental overhead.
 
-Tatva tears down the tower. One language. One binary. Every target. No compromises.
+Tatva tears down the tower. One language. One binary. Every ecosystem. No compromises.
 
 ---
 
